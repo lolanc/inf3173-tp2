@@ -31,6 +31,7 @@ Le "maître" a les responsabilités suivantes:
  - Recevoir et gérer les connexions au socket UNIX.
  - Lire les données des sockets UNIX et de les envoyer au processus A. 
  - Recevoir les données du processus C et les retourner au client qui a fait la demande.
+ - Tant qu'il n'a pas reçu de données qui contiennent un "." et la réponse associée par le processus C, il doit traiter en continue les données qu'il reçoit.
  - Lorsqu'un message a été complètement répondu à un client, le maître doit fermer la connexion socket avec le client.
  - Le processus maître doit terminer ces processus enfant lorsqu'un signal SIGTERM ou SIGINT lui est envoyé.
 
@@ -68,7 +69,7 @@ Les contraintes suivantes doivent être respectées pour ce TP.
  - Aucun "thread" ne peut être créé. La gestion du parallèlisme doit se faire avec poll, select ou epoll.
  - Vous ne pouvez pas utiliser de tampon de taille supérieur à 5000 octets. Votre service doit faire une gestion en continu des données pour les messages plus longs.
  - Vous ne pouvez pas utiliser de librairie haut niveau pour la gestion du parallélisme, l'envoi de message et la structure de messages (ex.: protobuf). Vous devez utiliser les appels bas niveau pour interagir avec les sockets et les tubes.
- - Les processus ne devraient pas garder de descripteur de fichier inutilisé ouvert.
+ - Les processus ne devraient pas garder de descripteur de fichier inutilisé ouvert. Après un fork, vous devriez fermer les embouts inutilisés de vos tubes.
  - Pour faciliter la démarcation de chaque partie du projet, le code du processus "maître" et de chaque processus enfant doit être au minimum dans des fonctions différentes.
 
 ## Évaluation
