@@ -69,7 +69,7 @@ Les contraintes suivantes doivent être respectées pour ce TP.
  - Aucun "thread" ne peut être créé. La gestion du parallèlisme doit se faire avec poll, select ou epoll.
  - Vous ne pouvez pas utiliser de tampon de taille supérieur à 5000 octets. Votre service doit faire une gestion en continu des données pour les messages plus longs.
  - Vous ne pouvez pas utiliser de librairie haut niveau pour la gestion du parallélisme, l'envoi de message et la structure de messages (ex.: protobuf). Vous devez utiliser les appels bas niveau pour interagir avec les sockets et les tubes.
- - Les processus ne devraient pas garder de descripteur de fichier inutilisé ouvert. Après un fork, vous devriez fermer les embouts inutilisés de vos tubes.
+ - Les processus ne devraient pas garder de descripteur de fichier inutilisé ouvert. Après un fork, vous devez fermer les embouts inutilisés de vos tubes.
  - Pour faciliter la démarcation de chaque partie du projet, le code du processus "maître" et de chaque processus enfant doit être au minimum dans des fonctions différentes.
 
 ## Évaluation
