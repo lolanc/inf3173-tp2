@@ -1,6 +1,6 @@
 # TP2 - Crieur (Automne 2025)
 
-Le TP2 consiste à implémenter un service "crieur" qui prends une chaîne de caractères en entrée et retourne la même chaîne de caractères en majuscule suivi de trois point d'exclamation (ex.: en entrée "abcdef." et en sortie "ABCDEF!!!"). Ce service est accessible à travers un socket UNIX.
+Le TP2 consiste à implémenter un service "crieur" qui prend une chaîne de caractères en entrée et retourne la même chaîne de caractères en majuscule suivie de trois points d'exclamation (ex.: en entrée "abcdef." et en sortie "ABCDEF!!!"). Ce service est accessible à travers un socket UNIX.
 
 
 ## Description de l'outil
@@ -9,11 +9,11 @@ Le TP2 consiste à implémenter un service "crieur" qui prends une chaîne de ca
 ./crieur CHEMIN_SOCKET_UNIX
 ```
 
-L'appel à l'outil doit créer un socket UNIX au chemin indiqué par le paramètre "CHEMIN_SOCKET_UNIX" et démarrer un service qui réponds aux spécifications des sections suivantes.
+L'appel à l'outil doit créer un socket UNIX au chemin indiqué par le paramètre "CHEMIN_SOCKET_UNIX" et démarrer un service qui répond aux spécifications des sections suivantes.
 
-## Communication entres les processus
+## Communication entre les processus
 
-En plus de la connexion faite par le client via un socket UNIX, vous devez implémenter votre service en utilisant 3 processus enfants dont les tâches sont spécifiées ci-dessous. Globalement les communications entres les différents composants devraient correspondre à ceci.
+En plus de la connexion faite par le client via un socket UNIX, vous devez implémenter votre service en utilisant 3 processus enfant dont les tâches sont spécifiées ci-dessous. Globalement, les communications entre les différents composants devraient correspondre à ceci.
 
 ![Diagramme](diagramme.png)
 
@@ -21,18 +21,18 @@ Les enfants de "maître" doivent être créés avec un appel à `fork` par le pr
 
 Les communications entre le client et le serveur ("maître") doivent se faire par le socket UNIX uniquement.
 
-Les communications entres le "maître" et les processus enfants (A, B et C) doivent se faire uniquement avec des tubes.
+Les communications entre le "maître" et les processus enfant (A, B et C) doivent se faire uniquement avec des tubes.
 
 ## Tâches des processus
 
 ### Tâches du maître
 
 Le "maître" a les responsabilités suivantes:
- - Recevoir et gérer les connexion au socket UNIX.
+ - Recevoir et gérer les connexions au socket UNIX.
  - Lire les données des sockets UNIX et de les envoyer au processus A. 
- - Recevoir les données du processus C et les retournées au client qui a fait la demande.
+ - Recevoir les données du processus C et les retourner au client qui a fait la demande.
  - Lorsqu'un message a été complètement répondu à un client, le maître doit fermer la connexion socket avec le client.
- - Le processus maître doit terminer ces processus enfants lorsqu'un signal SIGTERM ou SIGINT lui est envoyé.
+ - Le processus maître doit terminer ces processus enfant lorsqu'un signal SIGTERM ou SIGINT lui est envoyé.
 
 ### Tâches du processus A (Majuscule)
 
@@ -58,22 +58,22 @@ Le processus C a les responsabilités suivantes:
 ## Gestion des erreurs
 
 Les comportements suivants sont attendus
- - Si la création du socket UNIX ou des processus enfants échoues, le programme principale doit se terminer avec le code 1.
+ - Si la création du socket UNIX ou des processus enfant échoue, le programme principal doit se terminer avec le code 1.
  - Si une erreur de lecture survient lors de la lecture d'un socket, vous devez fermer le socket et continuer normalement l'exécution. 
 
 ## Contraintes d'implémentation
 
 Les contraintes suivantes doivent être respectées pour ce TP.
 
- - Aucun "thread" ne peut être créé. La gestion du parrallèlisme doit se faire avec poll, select ou epoll.
- - Vous ne pouvez pas utiliser de tampon de taille supérieur à 5000 octets. Votre service doit faire une gestion en continue des données pour les messages plus long.
- - Vous ne pouvez pas utiliser de librairie haut niveau pour la gestion du parallèlisme, l'envoie de message et la structure de messages (ex.: protobuf). Vous devez utilser les appels bas niveau pour interagir avec les sockets et les tubes.
+ - Aucun "thread" ne peut être créé. La gestion du parallèlisme doit se faire avec poll, select ou epoll.
+ - Vous ne pouvez pas utiliser de tampon de taille supérieur à 5000 octets. Votre service doit faire une gestion en continu des données pour les messages plus longs.
+ - Vous ne pouvez pas utiliser de librairie haut niveau pour la gestion du parallélisme, l'envoi de message et la structure de messages (ex.: protobuf). Vous devez utiliser les appels bas niveau pour interagir avec les sockets et les tubes.
  - Les processus ne devraient pas garder de descripteur de fichier inutilisé ouvert.
  - Pour faciliter la démarcation de chaque partie du projet, le code du processus "maître" et de chaque processus enfant doit être au minimum dans des fonctions différentes.
 
 ## Évaluation
 
-Les évaluations seront validés avec les commandes suivantes dans l'environnement labunix.
+Les évaluations seront validées avec les commandes suivantes dans l'environnement labunix.
 
 ```
 make
@@ -86,16 +86,16 @@ Cette partie est évaluée dans les tests publics.
 
 Vous devez supporter les éléments suivants:
  - Le traitement de courts messages <1000 octets avec un seul client connecté à la fois.
- - Les éléments mentionnées dans la section "Gestion des erreurs".
+ - Les éléments mentionnés dans la section "Gestion des erreurs".
 
 ### Partie 2 (60%)
 
-Cette partie est évalués dans des tests privés. On vous recommendes fortement de coder vos propres tests privés pour vous assurez de bien respecter les requis.
+Cette partie est évaluée dans des tests privés. On vous recommande fortement de coder vos propres tests privés pour vous assurer de bien respecter les requis.
 
 Vous devez supporter les éléments suivants:
  - Le traitement de message pouvant aller jusqu'à 4Mo.
- - Il peut y avoir jusqu'à 10 clients connectés simultannément.
- - Il doit y avoir entre 1 seconde minimum et 2 secondes maximum de délai entre l'envoi du message et la réception de la réponse. Ce délai s'applique aussi lorsqu'il y a des connexions simultannées. Si 10 clients envoie un message en même temps, les 10 clients doivent recevoir leur réponse en même temps après 1 seconde.
+ - Il peut y avoir jusqu'à 10 clients connectés simultanément.
+ - Il doit y avoir entre 1 seconde minimum et 2 secondes maximum de délai entre l'envoi du message et la réception de la réponse. Ce délai s'applique aussi lorsqu'il y a des connexions simultanées. Si 10 clients envoient un message en même temps, les 10 clients doivent recevoir leur réponse en même temps après 1 seconde.
 
 ### Pénalités
 
@@ -111,9 +111,9 @@ Vous pouvez perdre jusqu'à 20% de votre note pour chacun des éléments suivant
 
 ## Piste de départ
 
-On vous recommandes de commencer avec une implémentation naives capable de répondre aux exigences de la "Partie 1". Les éléments de la "Partie 2" demandent plus de réflexion pour être bien gérés.
+On vous recommande de commencer avec une implémentation naïve capable de répondre aux exigences de la "Partie 1". Les éléments de la "Partie 2" demandent plus de réflexion pour être bien gérés.
 
-Vous pouvez structurer les données échangées entres les processus comme vous le désirez (sauf pour l'échange entre le client et le serveur). Pour mener à bien l'implémentation, vous allez rapidement vous rendre compte que des métadonnées sont très utiles. Vous n'êtes pas contraint à uniquement envoyer le message original ou transformé dans les tubes. Vous pouvez ajouter des informations qui circulent dans les tubes.
+Vous pouvez structurer les données échangées entre les processus comme vous le désirez (sauf pour l'échange entre le client et le serveur). Pour mener à bien l'implémentation, vous allez rapidement vous rendre compte que des métadonnées sont très utiles. Vous n'êtes pas contraint à uniquement envoyer le message original ou transformé dans les tubes. Vous pouvez ajouter des informations qui circulent dans les tubes.
 
 Si cela facilite le développement de votre code, vous pouvez optionnellement coder chaque partie du projet (maître et enfants) dans des fichiers C différents. Si vous prenez cette avenue, le "main" doit rester dans le fichier "crieur.c".
 
